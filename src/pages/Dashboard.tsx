@@ -22,7 +22,7 @@ interface Stats {
 const statCards = (s: Stats) => [
   { label: 'Total Products', value: s.totalProducts, icon: FiPackage, color: 'bg-blue-50 text-blue-600' },
   { label: 'Total Orders', value: s.totalOrders, icon: FiShoppingBag, color: 'bg-green-50 text-green-600' },
-  { label: 'Total Revenue', value: `$${s.totalRevenue.toLocaleString()}`, icon: FiDollarSign, color: 'bg-gold/10 text-yellow-700' },
+  { label: 'Total Revenue', value: `₦${s.totalRevenue.toLocaleString()}`, icon: FiDollarSign, color: 'bg-gold/10 text-yellow-700' },
   { label: 'Registered Users', value: s.totalUsers, icon: FiUsers, color: 'bg-purple-50 text-purple-600' },
 ]
 
@@ -102,8 +102,8 @@ export default function Dashboard() {
               <BarChart data={stats.monthlySales} barSize={28}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
                 <XAxis dataKey="month" tick={{ fontSize: 12 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 12 }} axisLine={false} tickLine={false} tickFormatter={v => `$${v}`} />
-                <Tooltip formatter={(v: number) => [`$${v}`, 'Revenue']} />
+                <YAxis tick={{ fontSize: 12 }} axisLine={false} tickLine={false} tickFormatter={v => `₦${v.toLocaleString()}`} />
+                <Tooltip formatter={(v: number) => [`₦${v.toLocaleString()}`, 'Revenue']} />
                 <Bar dataKey="revenue" fill="#D4B78F" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -126,7 +126,7 @@ export default function Dashboard() {
                     </p>
                   </div>
                   <div className="text-right shrink-0 ml-4">
-                    <p className="text-sm font-semibold">${order.total.toFixed(2)}</p>
+                    <p className="text-sm font-semibold">₦{order.total.toLocaleString()}</p>
                     <span className={`badge text-[10px] mt-1 ${
                       order.status === 'paid' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'
                     }`}>

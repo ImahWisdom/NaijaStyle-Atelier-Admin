@@ -38,7 +38,7 @@ export default function Orders() {
       <div className="mb-8">
         <h1 className="text-2xl font-semibold">Orders</h1>
         <p className="text-gray-500 text-sm mt-1">
-          {orders.length} orders · ${totalRevenue.toLocaleString()} total revenue
+          {orders.length} orders · ₦{totalRevenue.toLocaleString()} total revenue
         </p>
       </div>
 
@@ -73,7 +73,7 @@ export default function Orders() {
                   <td className="px-4 py-3 font-mono text-xs text-gray-500">{order.reference.slice(-10)}</td>
                   <td className="px-4 py-3 font-medium">{order.email}</td>
                   <td className="px-4 py-3 text-gray-500">{order.items.length} item{order.items.length !== 1 ? 's' : ''}</td>
-                  <td className="px-4 py-3 font-semibold">${order.total.toFixed(2)}</td>
+                  <td className="px-4 py-3 font-semibold">₦{order.total.toLocaleString()}</td>
                   <td className="px-4 py-3">
                     <span className={`badge ${order.status === 'paid' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}`}>
                       {order.status}
@@ -98,7 +98,7 @@ export default function Orders() {
                             <img src={item.image} alt={item.name} className="w-10 h-10 object-cover rounded" />
                             <div>
                               <p className="text-sm font-medium">{item.name}</p>
-                              <p className="text-xs text-gray-400">${item.price} × {item.quantity}</p>
+                              <p className="text-xs text-gray-400">₦{item.price.toLocaleString()} × {item.quantity}</p>
                             </div>
                           </div>
                         ))}
