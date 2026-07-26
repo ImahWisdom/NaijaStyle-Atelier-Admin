@@ -1,7 +1,8 @@
+import { useState } from 'react'
 import { Outlet, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import {
-  FiGrid, FiPackage, FiShoppingBag, FiUsers, FiLogOut, FiExternalLink, FiMail
+  FiGrid, FiPackage, FiShoppingBag, FiUsers, FiLogOut, FiExternalLink, FiMail, FiMenu, FiX
 } from 'react-icons/fi'
 
 const navItems = [
@@ -15,19 +16,48 @@ const navItems = [
 export default function Layout() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const [sidebarOpen, setSidebarOpen] = useState(false)
 
   const handleLogout = () => { logout(); navigate('/login') }
 
   return (
     <div className="flex h-screen bg-[#f7f7f5] overflow-hidden">
+      {/* Mobile top bar */}
+      <div className="md:hidden fixed top-0 left-0 right-0 h-14 bg-sidebar flex items-center justify-between px-4 z-30">
+        <p className="font-display text-sm font-light text-white tracking-widest">
+          NaijaStyle <span className="text-gold">Atelier</span>
+        </p>
+        <button onClick={() => setSidebarOpen(true)} className="text-white p-1" aria-label="Open menu">
+          <FiMenu size={22} />
+        </button>
+      </div>
+
+      {/* Mobile overlay backdrop */}
+      {sidebarOpen && (
+        <div
+          className="md:hidden fixed inset-0 bg-black/50 z-40"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       {/* Sidebar */}
-      <aside className="w-56 bg-sidebar flex flex-col shrink-0">
+      <aside className={`
+        w-64 md:w-56 bg-sidebar flex flex-col shrink-0
+        fixed md:static inset-y-0 left-0 z-50
+        transform transition-transform duration-300
+        ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0
+      `}>
         {/* Brand */}
-        <div className="px-6 py-7 border-b border-white/5">
-          <p className="font-display text-lg font-light text-white tracking-widest leading-tight">
-            NaijaStyle<br /><span className="text-gold">Atelier</span>
-          </p>
-          <p className="text-gray-600 text-[10px] tracking-widest uppercase mt-1">Admin Panel</p>
+        <div className="px-6 py-7 border-b border-white/5 flex items-center justify-between">
+          <div>
+            <p className="font-display text-lg font-light text-white tracking-widest leading-tight">
+              NaijaStyle<br /><span className="text-gold">Atelier</span>
+            </p>
+            <p className="text-gray-600 text-[10px] tracking-widest uppercase mt-1">Admin Panel</p>
+          </div>
+          <button onClick={() => setSidebarOpen(false)} className="md:hidden text-gray-400 hover:text-white p-1" aria-label="Close menu">
+            <FiX size={20} />
+          </button>
         </div>
 
         {/* Nav */}
@@ -35,6 +65,7 @@ export default function Layout() {
           {navItems.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to} to={to} end={end}
+              onClick={() => setSidebarOpen(false)}
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
                   isActive
@@ -73,9 +104,10 @@ export default function Layout() {
       </aside>
 
       {/* Main content */}
-      <main className="flex-1 overflow-y-auto">
+      <main className="flex-1 overflow-y-auto pt-14 md:pt-0">
         <Outlet />
       </main>
     </div>
   )
 }
+
