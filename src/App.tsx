@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import Login from './pages/Login'
 import Layout from './components/Layout'
@@ -16,7 +16,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
       <div className="text-center">
         <p className="text-2xl font-display mb-3">Access Denied</p>
         <p className="text-gray-500 text-sm">This account does not have admin privileges.</p>
-        <button onClick={() => { localStorage.clear(); window.location.href = '/login' }}
+        <button onClick={() => { localStorage.clear(); window.location.href = '/#/login' }}
           className="mt-6 btn-primary btn">Back to Login</button>
       </div>
     </div>
